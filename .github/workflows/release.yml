@@ -89,7 +89,7 @@ jobs:
     needs: pruefung
     if: ${{ inputs.plattformen != 'nur Android' && !inputs.probelauf }}
     # Xcode Cloud baut, signiert und nummeriert selbst (Repo-Variable XCODE_CLOUD_WORKFLOW).
-    uses: Revisor01/workflows/.github/workflows/xcode-cloud.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/xcode-cloud.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     with:
       workflow-id: ${{ vars.XCODE_CLOUD_WORKFLOW }}
     secrets:
@@ -138,7 +138,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 17
@@ -262,7 +262,7 @@ jobs:
 
   android-upload:
     needs: [android]
-    uses: Revisor01/workflows/.github/workflows/play-upload.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/play-upload.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     with:
       paket: de.godsapp.plietschepluenn
       tracks: production
