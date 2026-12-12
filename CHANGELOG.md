@@ -8,12 +8,25 @@ Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummerier
 
 ### Geändert
 - **Website mit Store-Links:** plietsche-plünn.de verlinkt die App im App Store und bei Google Play statt „bald verfügbar“ anzuzeigen.
-- **Abmelden fragt vorher nach.** Ein Tipp auf „Abmelden" im Profil oder unter „Der Laden" meldet nicht mehr sofort ab, sondern fragt erst. Versehentlich abgemeldet war bisher schnell passiert, und danach mussten E-Mail und Passwort wieder heraus.
-- **Deutsche Gedankenstriche:** Texte in der App und in den Mitteilungen setzen jetzt den deutschen Gedankenstrich „–" statt des englischen, längeren Strichs. Ältere Einträge im Punkteverlauf behalten die alte Schreibweise.
-- **Die Höchstzahl mitgenommener Teile gilt jetzt für den ganzen Besuch.** Bisher galt sie nur für einen einzelnen Scan: Wer den Tür-Code am selben Tag noch einmal scannte, konnte erneut bis zur Grenze eintragen, und einzeln gescannte Teile zählten gar nicht mit. Jetzt zählen alle Teile des Tages zusammen — die an der Tür eingetragenen ebenso wie die mit eigenem Code. Ist die Grenze erreicht, wird nichts gebucht und das Teil bleibt im Laden; die Meldung sagt, wie viele heute noch gehen. In der neuen App-Version erscheint sie auch direkt unter dem Zähler, statt dass das Eintragen still scheitert.
-- **Beim Check-in wird dein Standort nicht mehr gespeichert.** Die App prüft weiterhin, ob du wirklich im Laden bist — festgehalten wird davon aber nur noch, wie weit du vom Laden entfernt warst, nicht mehr, wo genau du standest. Am Check-in selbst ändert sich nichts.
-- **Neues App-Symbol:** Das P² liegt jetzt auf einer Glasscheibe, die sich mit Lichtkante und weichem Schatten vom Verlauf abhebt. Das Zeichen ist groß gesetzt und bleibt fein gezeichnet — auch klein, etwa in den Einstellungen oder der Suche, gut zu erkennen. Farben bleiben.
-- **Das Symbol passt sich dem Bildschirm an:** Auf einem dunklen Homescreen erscheint es gedämpft statt hell leuchtend, und wer seine Symbole einfärben lässt, bekommt eine dafür gezeichnete Fassung. Auf Android fügt es sich ebenso in eingefärbte Startbildschirme ein.
+
+### Behoben
+- **„App empfehlen“ und „App bewerten“ führen in den App Store.** Der Link fürs iPhone landete außerhalb der App auf „Not Found“, jetzt öffnet er die Seite im deutschen App Store.
+- **Mitteilungen kommen jetzt auch auf Android an.** Die Android-App konnte sich bisher gar nicht für Mitteilungen anmelden; Serie, Punkte, Aktionen und Ankündigungen erreichten nur iPhones. Ab dieser Version meldet sich auch ein Android-Handy an, sobald Mitteilungen erlaubt sind.
+
+### Sicherheit
+- Anmeldung und Passwort-Reset sind je Anschluss gebremst, damit sich Passwörter nicht durchprobieren lassen. Im Laden-WLAN gehen weiter 20 Anmeldungen pro Minute.
+
+### Sonstiges
+- README, Vorlagen und Hinweise gibt es nur noch auf Deutsch.
+- Android-Fassungen gehen über einen gemeinsamen Upload-Weg zu Google Play. Die Veröffentlichung kennt jetzt einen Probelauf, der alles bis zur Prüfung bei Google durchspielt und nichts veröffentlicht.
+- Die iOS-App wird auf einem neuen Weg gebaut und ausgeliefert. Für Nutzer:innen ändert sich nichts.
+- Grundbausteine der App auf den neuesten Stand gebracht; zwei gemeldete Sicherheitslücken in den Entwicklungswerkzeugen sind damit geschlossen. Für Nutzer:innen ändert sich nichts.
+- Der Server läuft auf einer neueren Fehlerbehebungs-Fassung seiner Datenbank. Für Nutzer:innen ändert sich nichts.
+- Bau und Prüfung laufen mit der aktuellen Langzeit-Version der Laufzeitumgebung.
+
+## [1.0.0 (53)] – 2026-10-07
+
+Store-Fassung bei Apple und Google seit Oktober 2026.
 
 ### Neu
 - **Teile teilen:** Auf der Seite eines Teils öffnet der Teilen-Knopf oben rechts das Teilen-Menü des Handys, etwa für WhatsApp, Nachrichten oder Mail. Mit geschickt wird ein kurzer Text mit Bezeichnung, Größe, Zustand, für wen es gedacht ist und wo es zu haben ist, zusammen mit dem Foto, auf dem iPhone wie unter Android. Der Text kommt ohne Sternchen und ohne Emoji aus und sieht deshalb in jeder App gleich ordentlich aus. Vergebene oder noch nicht freigegebene Teile lassen sich nicht teilen.
@@ -30,9 +43,17 @@ Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummerier
 - **Filter „Schaufenster" im Laden:** zeigt nur die Teile, die das Team ins Schaufenster gehoben hat. Lässt sich mit den übrigen Filtern kombinieren.
 - **Mitteilungen lassen sich auf Android einzeln einstellen:** Serie und Punkte, Aktionen und Ankündigungen, Abzeichen und Ränge sowie Sonstiges sind jetzt vier getrennte Arten in den Android-Systemeinstellungen. Jede kann dort für sich stummgeschaltet werden, oder ihren eigenen Ton bekommen — unabhängig von den Schaltern in der App.
 
+### Geändert
+- **Abmelden fragt vorher nach.** Ein Tipp auf „Abmelden" im Profil oder unter „Der Laden" meldet nicht mehr sofort ab, sondern fragt erst. Versehentlich abgemeldet war bisher schnell passiert, und danach mussten E-Mail und Passwort wieder heraus.
+- **Deutsche Gedankenstriche:** Texte in der App und in den Mitteilungen setzen jetzt den deutschen Gedankenstrich „–" statt des englischen, längeren Strichs. Ältere Einträge im Punkteverlauf behalten die alte Schreibweise.
+- **Die Höchstzahl mitgenommener Teile gilt jetzt für den ganzen Besuch.** Bisher galt sie nur für einen einzelnen Scan: Wer den Tür-Code am selben Tag noch einmal scannte, konnte erneut bis zur Grenze eintragen, und einzeln gescannte Teile zählten gar nicht mit. Jetzt zählen alle Teile des Tages zusammen — die an der Tür eingetragenen ebenso wie die mit eigenem Code. Ist die Grenze erreicht, wird nichts gebucht und das Teil bleibt im Laden; die Meldung sagt, wie viele heute noch gehen. In der neuen App-Version erscheint sie auch direkt unter dem Zähler, statt dass das Eintragen still scheitert.
+- **Beim Check-in wird dein Standort nicht mehr gespeichert.** Die App prüft weiterhin, ob du wirklich im Laden bist — festgehalten wird davon aber nur noch, wie weit du vom Laden entfernt warst, nicht mehr, wo genau du standest. Am Check-in selbst ändert sich nichts.
+- **Neues App-Symbol:** Das P² liegt jetzt auf einer Glasscheibe, die sich mit Lichtkante und weichem Schatten vom Verlauf abhebt. Das Zeichen ist groß gesetzt und bleibt fein gezeichnet — auch klein, etwa in den Einstellungen oder der Suche, gut zu erkennen. Farben bleiben.
+- **Das Symbol passt sich dem Bildschirm an:** Auf einem dunklen Homescreen erscheint es gedämpft statt hell leuchtend, und wer seine Symbole einfärben lässt, bekommt eine dafür gezeichnete Fassung. Auf Android fügt es sich ebenso in eingefärbte Startbildschirme ein.
+- **Weniger Beiwerk in der Teile-Liste:** Der kleine Pfeil am rechten Rand ist weg. Die ganze Zeile war ohnehin antippbar, er sagte nichts Zusätzliches.
+- **Erinnerungen zur Serie kommen jetzt deutlicher an, Sonstiges leiser.** Eine Serie läuft an einem bestimmten Tag ab — die Erinnerung darf auf dem iPhone auch einen Fokus durchbrechen und meldet sich auf Android oben am Bildschirm. Hinweise auf neue Aktionen und Abzeichen melden sich normal, alles Übrige wandert still in die Mitteilungszentrale.
+
 ### Behoben
-- **„App empfehlen“ und „App bewerten“ führen in den App Store.** Der Link fürs iPhone landete außerhalb der App auf „Not Found“, jetzt öffnet er die Seite im deutschen App Store.
-- **Mitteilungen kommen jetzt auch auf Android an.** Die Android-App konnte sich bisher gar nicht für Mitteilungen anmelden; Serie, Punkte, Aktionen und Ankündigungen erreichten nur iPhones. Ab dieser Version meldet sich auch ein Android-Handy an, sobald Mitteilungen erlaubt sind.
 - **Teile mit Foto lassen sich wieder speichern.** Wer beim Einstellen oder Bearbeiten eines Teils ein Foto auswählte, bekam beim Speichern „Keine Verbindung zum Laden-Server" – auch mit bester Verbindung. Das Foto wurde in einer Form übergeben, die die App seit ihrer letzten großen Aktualisierung nicht mehr verschicken konnte; die Anfrage verließ das Handy nie. Betroffen waren auch Einreichungen von Besucher:innen mit Foto.
 - **Zurück unter Android führt wieder dorthin, wo du herkamst.** Die Zurück-Taste und die Wisch-Geste vom Bildschirmrand sprangen aus jeder Unterseite — etwa einem Teil, dem Profil oder der Verwaltung — direkt auf die Startseite, statt eine Ebene zurück. Dort schloss ein weiteres Zurück ohne Vorwarnung die ganze App, schon durch ein versehentliches Wischen. Jetzt geht Zurück denselben Weg wie der Pfeil oben links, und auf der Startseite braucht es ein zweites Zurück zum Beenden.
 - **Teile lassen sich wieder aus dem Bestand nehmen, zurückholen und löschen.** Der Mülleimer in der Teile-Übersicht hat ein Teil nur archiviert, ohne Rückfrage — und es blieb unter „Alle" stehen, sodass es aussah, als sei nichts passiert. Bei einem schon archivierten Teil tat er gar nichts, und aus dem Archiv führte kein Weg zurück. Jetzt fragt der Mülleimer, ob archiviert oder (für Admins) endgültig gelöscht werden soll. Archivierte Teile stehen unter dem neuen Filter „Archiv" und lassen sich dort oder auf der Detailseite zurückholen oder löschen. Eine abgelehnte Einreichung kommt beim Zurückholen wieder unter „Zu prüfen" an, damit sie nicht an der Freigabe vorbei im Laden landet.
@@ -41,26 +62,10 @@ Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummerier
 - **Registrierung vergibt keine Sonderrechte mehr.** Wer die Schnittstelle direkt ansprach statt über die App, konnte sich beim Anlegen eines Kontos selbst Admin-Rechte oder ein Punkteguthaben geben. Neue Konten starten jetzt immer als Besucher:in bei null Punkten.
 - **E-Mail-Adresse ändern funktioniert jetzt wirklich.** Die App meldete „Wir haben dir eine E-Mail geschickt", verschickt wurde aber nie etwas — im Backend war kein Mailversand eingerichtet. Die Bestätigungsmail kommt jetzt an.
 - **Schaufenster-Knopf war farblich verdreht:** In der Teile-Übersicht leuchtete der Stern-Knopf kräftig bei genau den Teilen, die **nicht** im Schaufenster stehen — die Farbe zeigte also die Aufforderung statt des Zustands. Jetzt ist er kräftig, solange das Teil im Schaufenster liegt.
-
-### Geändert
-- **Weniger Beiwerk in der Teile-Liste:** Der kleine Pfeil am rechten Rand ist weg. Die ganze Zeile war ohnehin antippbar, er sagte nichts Zusätzliches.
-- **Erinnerungen zur Serie kommen jetzt deutlicher an, Sonstiges leiser.** Eine Serie läuft an einem bestimmten Tag ab — die Erinnerung darf auf dem iPhone auch einen Fokus durchbrechen und meldet sich auf Android oben am Bildschirm. Hinweise auf neue Aktionen und Abzeichen melden sich normal, alles Übrige wandert still in die Mitteilungszentrale.
-
-### Behoben
-
 - **Absturz beim Öffnen von Teilen und Einstellungen behoben.** Jede Ansicht mit einem Schalter — die Detailansicht eines Teils (aus Laden, Inventar oder Freigabe-Liste), das Einstell-Formular, die Benachrichtigungen und die Admin-Bereiche für Badges und Suchanfragen — brach beim Öffnen sofort ab. Ursache war die Farbe der ausgeschalteten Schalter-Spur, die seit der Zusammenführung der Design-Farben erst während der Schalter-Animation berechnet wurde; dort ist sie nicht verfügbar. Sie steht jetzt wieder vorher fest.
 
-### Sicherheit
-- Anmeldung und Passwort-Reset sind je Anschluss gebremst, damit sich Passwörter nicht durchprobieren lassen. Im Laden-WLAN gehen weiter 20 Anmeldungen pro Minute.
-
 ### Sonstiges
-- README, Vorlagen und Hinweise gibt es nur noch auf Deutsch.
 - Die automatischen Prüfungen führen Registrierung, Bestätigungsmail und Kontolöschung jetzt tatsächlich aus und bilden das Backend strenger nach. Grenzfälle bei Punkten, Aktionen und der Teile-Obergrenze sind abgesichert.
-- Android-Fassungen gehen über einen gemeinsamen Upload-Weg zu Google Play. Die Veröffentlichung kennt jetzt einen Probelauf, der alles bis zur Prüfung bei Google durchspielt und nichts veröffentlicht.
-- Die iOS-App wird auf einem neuen Weg gebaut und ausgeliefert. Für Nutzer:innen ändert sich nichts.
-- Grundbausteine der App auf den neuesten Stand gebracht; zwei gemeldete Sicherheitslücken in den Entwicklungswerkzeugen sind damit geschlossen. Für Nutzer:innen ändert sich nichts.
-- Der Server läuft auf einer neueren Fehlerbehebungs-Fassung seiner Datenbank. Für Nutzer:innen ändert sich nichts.
-- Bau und Prüfung laufen mit der aktuellen Langzeit-Version der Laufzeitumgebung.
 
 ## [1.0.0 (33)] – 2026-09-14
 
