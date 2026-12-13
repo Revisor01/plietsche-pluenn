@@ -31,6 +31,7 @@ Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummerier
 - **Mitteilungen lassen sich auf Android einzeln einstellen:** Serie und Punkte, Aktionen und Ankündigungen, Abzeichen und Ränge sowie Sonstiges sind jetzt vier getrennte Arten in den Android-Systemeinstellungen. Jede kann dort für sich stummgeschaltet werden, oder ihren eigenen Ton bekommen — unabhängig von den Schaltern in der App.
 
 ### Behoben
+- **Die App startet auf iPhones mit iOS 27 wieder.** Mit dem aktuellen Stand von Apples Entwicklungswerkzeugen schloss sich die App sofort nach dem Öffnen. Jetzt öffnet sie sich wie gewohnt.
 - **„App empfehlen“ und „App bewerten“ führen in den App Store.** Der Link fürs iPhone landete außerhalb der App auf „Not Found“, jetzt öffnet er die Seite im deutschen App Store.
 - **Mitteilungen kommen jetzt auch auf Android an.** Die Android-App konnte sich bisher gar nicht für Mitteilungen anmelden; Serie, Punkte, Aktionen und Ankündigungen erreichten nur iPhones. Ab dieser Version meldet sich auch ein Android-Handy an, sobald Mitteilungen erlaubt sind.
 - **Teile mit Foto lassen sich wieder speichern.** Wer beim Einstellen oder Bearbeiten eines Teils ein Foto auswählte, bekam beim Speichern „Keine Verbindung zum Laden-Server" – auch mit bester Verbindung. Das Foto wurde in einer Form übergeben, die die App seit ihrer letzten großen Aktualisierung nicht mehr verschicken konnte; die Anfrage verließ das Handy nie. Betroffen waren auch Einreichungen von Besucher:innen mit Foto.
