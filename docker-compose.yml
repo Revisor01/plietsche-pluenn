@@ -2,7 +2,7 @@
 
 services:
   pocketbase:
-    image: ghcr.io/muchobien/pocketbase:0.40.4
+    image: ghcr.io/muchobien/pocketbase:0.43.3
     container_name: plietsche-pocketbase
     restart: unless-stopped
     command:

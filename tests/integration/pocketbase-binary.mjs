@@ -6,13 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PB_VERSION = '0.40.4';
+export const PB_VERSION = '0.43.3';
 
 const SHA256 = {
-  darwin_arm64: 'eeb619ea4f8a06421daedb946d133bed269fea334a760941d147f76befc25ebc',
-  darwin_amd64: '052906521f09f6f23405cd804c930d2b7a1f8eee06d39b85723b5054b2acb4e4',
-  linux_amd64: '9042ec818570e79c3628dadcd0a756c1496d9e1173918ec409d133c02f82e5fa',
-  linux_arm64: '86095bf8ed9345954f0d2bf0a5fb9b57584ae60b77ebf3b6cd23a8003a3fd418',
+  darwin_arm64: 'e8adbd86a6cbd5893dab691979d7dd1884746b25a12666c90703f9fc3398271d',
+  darwin_amd64: 'e18ed6c8e8335feb5a0808fb0624e3e31cf7f11300832247f68247dd4c3ee9c8',
+  linux_amd64: '9e34bd66faa6fbb972d17964f980a47947c1f1e8175edaecc9ad02845f07f607',
+  linux_arm64: '003b7f6a7046bd6643df71cb9f467e452b64c0a57294ba84f71966e409a7e366',
 };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,7 +40,7 @@ export async function ensurePocketBase() {
   if (fs.existsSync(bin)) return bin;
 
   const name = `pocketbase_${PB_VERSION}_${key}.zip`;
-  const url = `https://github.com/pocketbase/pocketbase/releases/download/v${PB_VERSION}/${name}`;
+  const url = `https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v${PB_VERSION}/${name}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Download von ${url} fehlgeschlagen: HTTP ${res.status}`);
   const zip = Buffer.from(await res.arrayBuffer());
