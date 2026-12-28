@@ -155,3 +155,36 @@ onRecordUpdateRequest((e) => {
   r.set('brought_awarded', true);
   app.saveNoValidate(r);
 }, 'items');
+
+// Bei „Verbleibt bei mir“ steht in location eine Privatadresse; gespeichert wird sie nur im verborgenen Feld, damit kein Filter sie abtastet.
+onRecordCreate((e) => {
+  const ort = `${e.record.get('location') || ''}`;
+  if (ort) e.record.set('location_intern', ort);
+  e.record.set('location', '');
+  e.next();
+}, 'items');
+
+onRecordUpdate((e) => {
+  const ort = `${e.record.get('location') || ''}`;
+  if (ort) e.record.set('location_intern', ort);
+  e.record.set('location', '');
+  e.next();
+}, 'items');
+
+// Leeren geht nur über die Anfrage, sonst löschte jedes interne Speichern die Adresse.
+onRecordUpdateRequest((e) => {
+  const body = e.requestInfo().body || {};
+  if (body.location !== undefined && !`${body.location || ''}`) e.record.set('location_intern', '');
+  e.next();
+}, 'items');
+
+// Fremde bekommen location leer statt gar nicht, weil die Apps die Antwortform kennen.
+onRecordEnrich((e) => {
+  const auth = e.requestInfo.auth;
+  const role = auth ? `${auth.get('role')}` : '';
+  const darf =
+    !!auth &&
+    (auth.isSuperuser() || role === 'volunteer' || role === 'admin' || `${e.record.get('created_by')}` === auth.id);
+  e.record.set('location', darf ? e.record.get('location_intern') : '');
+  e.next();
+}, 'items');
