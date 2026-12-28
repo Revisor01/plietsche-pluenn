@@ -16,7 +16,18 @@
       "infoPlist": {
         "NSCameraUsageDescription": "Plietsche Plünn nutzt die Kamera zum Scannen von Check-In- und Item-QR-Codes.",
         "NSLocationWhenInUseUsageDescription": "Plietsche Plünn prüft beim Check-In, ob du vor Ort im Laden bist.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIApplicationSceneManifest": {
+          "UIApplicationSupportsMultipleScenes": false,
+          "UISceneConfigurations": {
+            "UIWindowSceneSessionRoleApplication": [
+              {
+                "UISceneConfigurationName": "Default Configuration",
+                "UISceneDelegateClassName": "$(PRODUCT_MODULE_NAME).SceneDelegate"
+              }
+            ]
+          }
+        }
       }
     },
     "android": {

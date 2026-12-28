@@ -1,5 +1,5 @@
-# PocketBase 0.40.4 plus Hooks und Migrationen; Version wie in tests/integration/pocketbase-binary.mjs.
-FROM ghcr.io/muchobien/pocketbase:0.40.6
+# PocketBase 0.43.3 plus Hooks und Migrationen; Version wie in tests/integration/pocketbase-binary.mjs.
+FROM ghcr.io/muchobien/pocketbase:0.43.3
 
 # pb_migrations_022/ nicht, die laufen unter 0.40 nicht; Bind-Mounts auf diese Pfade wuerden das Abbild ueberdecken.
 COPY pb_hooks /pb_hooks

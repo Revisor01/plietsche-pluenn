@@ -25,7 +25,7 @@ Designsprache. Backend selbst gehostet, kein Cloud-Dienst Dritter.
 | Navigation | Expo Router (dateibasiert, typisierte Routen) | 57.0 |
 | Server-State | TanStack Query | 5.104 |
 | Client-State | lokales `useState` (keine eigene Bibliothek) | — |
-| Backend | PocketBase (Go, eingebettetes SQLite) | 0.40.4 |
+| Backend | PocketBase (Go, eingebettetes SQLite) | 0.43.3 |
 | Backend-Logik | JavaScript-Hooks (Goja-Runtime) | ES5-kompatibel |
 | Container | eigenes Docker-Abbild (`pocketbase/Dockerfile`) | — |
 | Build | iOS in Xcode Cloud, Android mit Gradle in GitHub Actions | — |
@@ -74,7 +74,7 @@ react-native-share · @expo/vector-icons (Font Awesome 6) · @expo-google-fonts/
 
 > `pocketbase` (JS-SDK) ist exakt auf 0.22.1 gepinnt, die Version der
 > ausgelieferten Apps. Die Integrationstests (`npm run test:integration`) prüfen
-> die Wege der App mit diesem SDK gegen den Server 0.40.4.
+> die Wege der App mit diesem SDK gegen den Server 0.43.3.
 
 **Bekannte Meldungen aus `npm audit`** (26.10.2026): fünf hohe, keine kritischen. Alle
 hängen an zwei Paketen im Expo-Kommandozeilenwerkzeug (`node-forge`, `zod`) und landen

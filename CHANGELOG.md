@@ -4,12 +4,20 @@ Alle nennenswerten Änderungen an Plietsche Plünn (App + Backend) werden hier f
 Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/).
 Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummeriert.
 
-## [Unreleased] – 1.0.1
+## [Unreleased]
+
+### Sicherheit
+- **Der Laden-Server schließt eine Lücke beim Hochladen von Dateien.** Wer lange nicht in der App war, kann sich wie gewohnt neu anmelden.
+
+## [1.0.1 (58)] – 2026-12-13
+
+Store-Fassung bei Apple und Google seit Dezember 2026.
 
 ### Geändert
 - **Website mit Store-Links:** plietsche-plünn.de verlinkt die App im App Store und bei Google Play statt „bald verfügbar“ anzuzeigen.
 
 ### Behoben
+- **Die App startet auf iPhones mit iOS 27 wieder.** Mit dem aktuellen Stand von Apples Entwicklungswerkzeugen schloss sich die App sofort nach dem Öffnen. Jetzt öffnet sie sich wie gewohnt.
 - **„App empfehlen“ und „App bewerten“ führen in den App Store.** Der Link fürs iPhone landete außerhalb der App auf „Not Found“, jetzt öffnet er die Seite im deutschen App Store.
 - **Mitteilungen kommen jetzt auch auf Android an.** Die Android-App konnte sich bisher gar nicht für Mitteilungen anmelden; Serie, Punkte, Aktionen und Ankündigungen erreichten nur iPhones. Ab dieser Version meldet sich auch ein Android-Handy an, sobald Mitteilungen erlaubt sind.
 
