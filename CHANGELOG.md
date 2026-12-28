@@ -9,6 +9,9 @@ Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummerier
 ### Sicherheit
 - **Der Laden-Server schließt eine Lücke beim Hochladen von Dateien.** Wer lange nicht in der App war, kann sich wie gewohnt neu anmelden.
 
+### Sonstiges
+- Grundbausteine und Bauwerkzeuge der App auf den neuesten Stand gebracht; mehrere gemeldete Sicherheitslücken in den Werkzeugen sind geschlossen. Für Nutzer:innen ändert sich nichts.
+
 ## [1.0.1 (58)] – 2026-12-13
 
 Store-Fassung bei Apple und Google seit Dezember 2026.
