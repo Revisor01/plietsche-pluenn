@@ -7,6 +7,7 @@ Versionierung: `App-Version (Build)` — TestFlight-Builds fortlaufend nummerier
 ## [Unreleased]
 
 ### Sicherheit
+- **Bleibt ein Teil bei dir zu Hause, sieht deine Adresse nur noch das Team und du selbst.** Die App hat sie anderen nie angezeigt, der Server gab sie auf direkte Anfrage aber heraus.
 - **Der Laden-Server schließt eine Lücke beim Hochladen von Dateien.** Wer lange nicht in der App war, kann sich wie gewohnt neu anmelden.
 
 ## [1.0.1 (58)] – 2026-12-13

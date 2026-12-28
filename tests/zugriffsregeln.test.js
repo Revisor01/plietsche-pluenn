@@ -76,6 +76,7 @@ function frischeInstallation(vorher = {}) {
   const settings = { trustedProxy: { headers: [], useLeftmostIP: false }, rateLimits: { enabled: false, rules: [] } };
   const app = {
     settings: () => settings,
+    db: () => ({ newQuery: () => ({ execute: () => {} }) }),
     findCollectionByNameOrId: find,
     importCollections: (list, deleteMissing) => {
       if (deleteMissing !== false) throw new Error('importCollections nur mit deleteMissing=false erwartet');

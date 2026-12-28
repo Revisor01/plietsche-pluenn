@@ -59,6 +59,12 @@ info:
     `stays_external` die Privatadresse der einreichenden Person. Die App
     filterte das nur in der Oberfläche.
 
+    **Behoben am 28.12.2026:** Auch bei freigegebenen Teilen gab die
+    Leseregel `location` an jedes angemeldete Konto heraus. Den Wert bekommen
+    jetzt nur `volunteer`/`admin` und die einreichende Person; für alle
+    anderen ist das Feld vorhanden und leer (`""`). Filter auf `location`
+    treffen für niemanden mehr, das Schreiben ist unverändert.
+
     **Zugriff auf die Aktionszähler (`action_counts`):** Lesen ist auf die
     eigene Person (und `admin`) beschränkt, Schreiben war schon immer
     serverseitig.

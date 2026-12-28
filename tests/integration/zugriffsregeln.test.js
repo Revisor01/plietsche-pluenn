@@ -256,15 +256,171 @@ describe('items: fremde Einreichungen samt Standort bleiben verborgen', () => {
     expect(res.status).toBe(200);
     expect(res.body.status).toBe('pending');
     expect(res.body.location).toBe('Musterweg 1, bei Familie Beispiel');
-    // Gegenprobe zum Filter-Test oben: Für Ben trifft derselbe Filter.
-    const q = new URLSearchParams({ filter: 'location ~ "Musterweg"' });
-    const gefiltert = await call('GET', `/api/collections/items/records?${q}`, { token: tokenVon(ben) });
-    expect(gefiltert.body.items.map((i) => i.id)).toEqual([bensEinreichung.id]);
   });
 
   it('ohne Anmeldung: leere Liste', async () => {
     const res = await call('GET', '/api/collections/items/records');
     expect(res.status).toBe(200);
     expect(res.body.totalItems).toBe(0);
+  });
+});
+
+describe('items: Abholadresse freigegebener Teile nur für Team und Einsender:in', () => {
+  const ADRESSE = 'Musterweg 7, bei Familie Beispiel';
+  let helfer;
+  let teil;
+
+  const rolleSetzen = async (konto, role) => {
+    const res = await call('PATCH', `/api/collections/users/records/${konto.id}`, {
+      token: await superuserToken(),
+      body: { role },
+    });
+    expect(res.status).toBe(200);
+  };
+  const abrufen = (konto) => call('GET', `/api/collections/items/records/${teil.id}`, { token: tokenVon(konto) });
+
+  beforeAll(async () => {
+    helfer = await registerAndLogin('helfer-adresse');
+    await rolleSetzen(helfer, 'volunteer');
+    teil = await ben.pb.collection('items').create({ title: 'Kinderwagen', location: ADRESSE, stays_external: true });
+    // Freigabe wie in der App, ohne location im Aufruf.
+    const frei = await call('PATCH', `/api/collections/items/records/${teil.id}`, {
+      token: tokenVon(helfer),
+      body: { status: 'approved' },
+    });
+    expect(frei.status).toBe(200);
+    expect(frei.body.location).toBe(ADRESSE);
+  });
+
+  it('die Antwort auf das Einreichen enthält die eigene Adresse', () => {
+    expect(teil.location).toBe(ADRESSE);
+  });
+
+  it('fremde Besucherin: Teil sichtbar, Feld vorhanden, aber leer', async () => {
+    const einzeln = await abrufen(anna);
+    expect(einzeln.status).toBe(200);
+    expect(einzeln.body.title).toBe('Kinderwagen');
+    expect(einzeln.body.stays_external).toBe(true);
+    expect(einzeln.body.location).toBe('');
+
+    const liste = await call('GET', '/api/collections/items/records?perPage=200', { token: tokenVon(anna) });
+    expect(liste.status).toBe(200);
+    expect(liste.body.items.find((i) => i.id === teil.id).location).toBe('');
+    expect(JSON.stringify(liste.body).includes('Musterweg 7')).toBe(false);
+  });
+
+  it('Einsender:in und Team sehen die Adresse', async () => {
+    expect((await abrufen(ben)).body.location).toBe(ADRESSE);
+    expect((await abrufen(helfer)).body.location).toBe(ADRESSE);
+  });
+
+  it('kein Filter tastet die Adresse ab, auch nicht über Beziehungen', async () => {
+    const treffer = async (sammlung, filter, konto) => {
+      const q = new URLSearchParams({ filter });
+      const res = await call('GET', `/api/collections/${sammlung}/records?${q}`, { token: tokenVon(konto) });
+      return [res.status, res.body.totalItems];
+    };
+    expect(await treffer('items', 'location ~ "Musterweg"', anna)).toEqual([200, 0]);
+    expect(await treffer('items', '@collection.items.location ~ "Musterweg"', anna)).toEqual([403, undefined]);
+    expect(await treffer('users', 'items_via_created_by.location ~ "Musterweg"', ben)).toEqual([200, 0]);
+    // Das interne Feld kennt die API für normale Konten nicht.
+    expect((await treffer('items', 'location_intern ~ "Musterweg"', anna))[0]).toBe(400);
+    const sortiert = await call('GET', '/api/collections/items/records?sort=location_intern', { token: tokenVon(anna) });
+    expect(sortiert.status).toBe(400);
+  });
+
+  it('das interne Feld taucht in keiner Antwort an die Apps auf', async () => {
+    for (const konto of [anna, ben, helfer]) {
+      expect(Object.keys((await abrufen(konto)).body)).not.toContain('location_intern');
+    }
+  });
+
+  it('das Team ändert die Adresse wie bisher, und sie bleibt gespeichert', async () => {
+    const neu = await call('PATCH', `/api/collections/items/records/${teil.id}`, {
+      token: tokenVon(helfer),
+      body: { title: 'Kinderwagen', location: `${ADRESSE}, Hinterhof` },
+    });
+    expect(neu.status).toBe(200);
+    expect(neu.body.location).toBe(`${ADRESSE}, Hinterhof`);
+    // Ein Abruf durch Fremde darf den gespeicherten Wert nicht leeren.
+    expect((await abrufen(anna)).body.location).toBe('');
+    const gespeichert = (await adminList('items')).find((i) => i.id === teil.id);
+    expect(gespeichert.location_intern).toBe(`${ADRESSE}, Hinterhof`);
+    // Die Freigabe speichert nach der Antwort noch einmal; auch danach bleibt das offene Feld leer.
+    expect(await adminList('items', `id = "${teil.id}" && location != ""`)).toEqual([]);
+  });
+
+  it('als Formular geschickt wie mit Foto, beim Einreichen und Bearbeiten', async () => {
+    const form = new FormData();
+    form.append('title', 'Laufrad');
+    form.append('location', ADRESSE);
+    form.append('stays_external', 'true');
+    const neu = await ben.pb.collection('items').create(form);
+    expect(neu.location).toBe(ADRESSE);
+    const aendern = new FormData();
+    aendern.append('location', 'Regal 3');
+    const geaendert = await helfer.pb.collection('items').update(neu.id, aendern);
+    expect(geaendert.location).toBe('Regal 3');
+    expect((await adminList('items')).find((i) => i.id === neu.id).location_intern).toBe('Regal 3');
+    // Der Editor schickt ein geleertes Feld als leeren Text.
+    const geleert = await call('PATCH', `/api/collections/items/records/${neu.id}`, {
+      token: tokenVon(helfer),
+      body: { location: '' },
+    });
+    expect(geleert.body.location).toBe('');
+    expect((await adminList('items')).find((i) => i.id === neu.id).location_intern).toBe('');
+  });
+
+  it('Besucher:innen ändern auch die eigene Adresse nicht, zu lange Angaben lehnt der Server ab', async () => {
+    const fremd = await call('PATCH', `/api/collections/items/records/${teil.id}`, {
+      token: tokenVon(ben),
+      body: { location: 'anderswo' },
+    });
+    expect(fremd.status).toBe(404);
+    const lang = await call('POST', '/api/collections/items/records', {
+      token: tokenVon(ben),
+      body: { title: 'Zu lang', location: 'x'.repeat(121) },
+    });
+    expect(lang.status).toBe(400);
+  });
+
+  it('Live-Abos geben Fremden keine Adresse', async () => {
+    const abo = async (konto) => {
+      const stopp = new AbortController();
+      const strom = await fetch(`${konto.pb.baseUrl}/api/realtime`, { signal: stopp.signal });
+      const leser = strom.body.getReader();
+      const text = new TextDecoder();
+      let puffer = '';
+      const bis = async (muster) => {
+        while (!muster.test(puffer)) {
+          const { value, done } = await leser.read();
+          if (done) throw new Error('Strom beendet');
+          puffer += text.decode(value, { stream: true });
+        }
+        return puffer;
+      };
+      const clientId = (await bis(/"clientId":"([^"]+)"/)).match(/"clientId":"([^"]+)"/)[1];
+      const res = await call('POST', '/api/realtime', {
+        token: tokenVon(konto),
+        body: { clientId, subscriptions: ['items/*'] },
+      });
+      expect(res.status).toBe(204);
+      return { bis, ende: () => stopp.abort() };
+    };
+    const team = await abo(helfer);
+    const fremd = await abo(anna);
+    try {
+      const res = await call('PATCH', `/api/collections/items/records/${teil.id}`, {
+        token: tokenVon(helfer),
+        body: { title: 'Kinderwagen blau' },
+      });
+      expect(res.status).toBe(200);
+      const empfangen = await fremd.bis(/Kinderwagen blau/);
+      expect(empfangen.includes('Musterweg 7')).toBe(false);
+      expect(await team.bis(/Kinderwagen blau/)).toContain('Musterweg 7');
+    } finally {
+      team.ende();
+      fremd.ende();
+    }
   });
 });
