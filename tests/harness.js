@@ -203,6 +203,8 @@ function loadSchema() {
 
   const migApp = {
     settings: () => settings,
+    // Ohne Datensätze läuft SQL ins Leere.
+    db: () => ({ newQuery: () => ({ execute: () => {} }) }),
     findCollectionByNameOrId: (nameOrId) => find(nameOrId),
     // Wie PocketBase: vorhandene überlagern, ohne deleteMissing bleiben Felder stehen.
     importCollections: (list, deleteMissing) => {
@@ -1262,7 +1264,7 @@ function loadHook(hookFile, store = {}, opts = {}) {
   const httpCalls = []; // die an Expo gestellten Anfragen
   const httpResponses = []; // gestellte Antworten, der Reihe nach
   const libCache = {};
-  const recordHooks = { createRequest: [], updateRequest: [] };
+  const recordHooks = { createRequest: [], updateRequest: [], enrich: [], create: [], update: [] };
 
   // Fehlerklassen der JSVM. Der Status steht in `status`, wie in PocketBase.
   class ApiError extends Error {
@@ -1334,6 +1336,16 @@ function loadHook(hookFile, store = {}, opts = {}) {
     },
     onRecordUpdateRequest: (handler, ...tags) => {
       recordHooks.updateRequest.push({ tags, handler: isolate(handler) });
+    },
+    // Nur angemeldet, die Wirkung prüfen die Integrationstests am echten PocketBase.
+    onRecordEnrich: (handler, ...tags) => {
+      recordHooks.enrich.push({ tags, handler: isolate(handler) });
+    },
+    onRecordCreate: (handler, ...tags) => {
+      recordHooks.create.push({ tags, handler: isolate(handler) });
+    },
+    onRecordUpdate: (handler, ...tags) => {
+      recordHooks.update.push({ tags, handler: isolate(handler) });
     },
 
     // Gestellte Expo-Antworten; ohne Vorgabe quittiert jede Nachricht "ok".
